@@ -5,6 +5,7 @@ import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.LightTexture;
 
 public class GunSmokeParticle extends TextureSheetParticle {
     private final SpriteSet sprites;
@@ -14,13 +15,20 @@ public class GunSmokeParticle extends TextureSheetParticle {
                             SpriteSet spriteSet, double xSpeed, double ySpeed, double zSpeed, float initialHeat) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
         this.sprites = spriteSet;
+        this.pickSprite(this.sprites);
         this.initialHeat = Math.clamp(initialHeat, 0.0F, 1.0F);
+        this.setAlpha(1.0F);
+        this.quadSize = 0.5F;
+        float red = 0.0F + (initialHeat * 0.8F);
+        float green = 0.0F + (initialHeat * 0.7F);
+        float blue = 0.0F + (initialHeat * 0.5F);
+        this.setColor(red, green, blue);
 
 
 
         // Physics adjustments for smoke
-        this.friction = 0.96F;
-        this.yd += 0.004D; // Slight upward drift
+        //this.friction = 0.96F;
+        //this.yd += 0.004D; // Slight upward drift
         this.lifetime = 30 + this.random.nextInt(20);
     }
 
@@ -32,7 +40,10 @@ public class GunSmokeParticle extends TextureSheetParticle {
     public void tick() {
         super.tick();
         if (!this.removed) {
+            this.setAlpha(1.0F);
+
             this.setSpriteFromAge(this.sprites);
+            //this.setSprite(this.sprite);
 
             // Example: Transition from light grey to glowing bright yellow over its lifetime
             float progress = (float) this.age / (float) this.lifetime;
@@ -46,12 +57,12 @@ public class GunSmokeParticle extends TextureSheetParticle {
 
         if (currentHeat > 0.05F) {
             // Glowing phase: transitions from bright yellow/white down to warm orange-grey
-            float red = 1.0F + (currentHeat * 0.8F);   // 1.0 to 1.8
-            float green = 0.9F + (currentHeat * 0.9F); // 0.9 to 1.8
-            float blue = 0.2F + (currentHeat * 0.5F);  // Lower blue when hot, rising slightly as it cools
+            float red = 0.0F + (currentHeat * 0.8F);   // 1.0 to 1.8
+            float green = 0.0F + (currentHeat * 0.7F); // 0.9 to 1.8
+            float blue = 0.0F + (currentHeat * 0.5F);  // Lower blue when hot, rising slightly as it cools
 
             this.setColor(red, green, blue);
-            this.setAlpha(0.8F);
+            this.setAlpha(1.0F);
         } else {
             // Cooled down phase: regular light grey smoke fading out
             float coolProgress = (progress - (this.initialHeat * 0.5F)) / (1.0F - (this.initialHeat * 0.5F));
@@ -67,7 +78,7 @@ public class GunSmokeParticle extends TextureSheetParticle {
     public int getLightColor(float partialTick) {
         // Force maximum block and sky light (15, 15) so the smoke glows
         // regardless of whether the player is standing in the dark or a bright field.
-        return 0xF000F0;
+        return LightTexture.FULL_BRIGHT;
     }
 
     @Override
@@ -77,23 +88,4 @@ public class GunSmokeParticle extends TextureSheetParticle {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
-    @Override
-    protected float getU0() {
-        return 0;
-    }
-
-    @Override
-    protected float getU1() {
-        return 0;
-    }
-
-    @Override
-    protected float getV0() {
-        return 0;
-    }
-
-    @Override
-    protected float getV1() {
-        return 0;
-    }
 }

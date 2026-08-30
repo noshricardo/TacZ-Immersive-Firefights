@@ -40,7 +40,7 @@ public class ImmersiveFirefightsClient {
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticleTypes.GUN_SMOKE.get(), spriteSet -> (type, level, x, y, z, xSpeed, ySpeed, zSpeed) -> {
             // Default initial heat to 1.0F if spawned via standard commands/packets
-            return new GunSmokeParticle(level, x, y, z, spriteSet, xSpeed, ySpeed, zSpeed, 1.0F);
+            return new GunSmokeParticle(level, x, y, z, spriteSet, xSpeed, ySpeed, zSpeed, 10.0F);
         });
     }
 

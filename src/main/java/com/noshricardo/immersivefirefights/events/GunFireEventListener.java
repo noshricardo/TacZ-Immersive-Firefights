@@ -79,7 +79,7 @@ public class GunFireEventListener {
             Vec3 pos = shooter.getEyePosition(0);//.add(lookAngle.scale(8));
             //float heat = gun.getHeatAmount(stack);
 
-            Vec3 vel = lookAngle.scale(0.01).add(0 ,0.05, 0);
+            Vec3 vel = lookAngle.scale(0.05).add(0 ,0.05, 0);
 
             // 1. Get the entity's eye position and look direction (handles yaw and pitch automatically)
             Vec3 eyePos = shooter.getEyePosition(0);
@@ -113,6 +113,8 @@ public class GunFireEventListener {
 
                 //pos = pos.add( muzzlePos.scale(1).multiply(lookAngle));
             }
+            //forward = shooter.getLookAngle();
+            //pos = shooter.getEyePosition(1.0F).add(forward.scale(1.5));
 
             //Particle particle = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
             Particle particle = Minecraft.getInstance().particleEngine.createParticle(ModParticleTypes.GUN_SMOKE.get(), pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
@@ -121,25 +123,13 @@ public class GunFireEventListener {
             assert particle != null;
             float baseColor = 0.5F;
             Vector3f hotColor = new Vector3f(20.0f, 20.0f, 1.0f);
-            particle.setColor(baseColor + heat * 0.001f, baseColor + heat * 0.0001f, baseColor);
-            particle.setColor(hotColor.x, hotColor.y, hotColor.z);
-            particle.setPower(1);
+            particle.setColor(0.8F, 0.7F,0.5F);
+            //particle.setColor(baseColor + heat * 0.001f, baseColor + heat * 0.0001f, baseColor);
+            //particle.setColor(hotColor.x, hotColor.y, hotColor.z);
+            //particle.setPower(1);
 
-            particle.scale(0.5f);
-            particle.setLifetime(500000000);
-
-
-            //Particle particle = new Particle(level, event.getShooter().getX(), event.getShooter().getY(), event.getShooter().getZ()) {
-            //    @Override
-            //    public void render(VertexConsumer vertexConsumer, Camera camera, float v) {
-            //
-            //    }
-            //
-            //    @Override
-            //    public ParticleRenderType getRenderType() {
-            //        return null;
-            //    }
-            //};
+            //particle.scale(3.0f);
+            particle.setLifetime(50);
         }
 
     }
