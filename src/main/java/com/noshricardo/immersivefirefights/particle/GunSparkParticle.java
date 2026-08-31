@@ -61,28 +61,10 @@ public class GunSparkParticle extends TextureSheetParticle {
     private void updateColorAndAlpha(float progress) {
         // Effective heat starts at initialHeat and cools down to 0.0 (grey smoke) over lifetime
         float currentHeat = this.initialHeat * (1.0F - progress);
-
-        if (true) {
-            // Glowing phase: transitions from bright yellow/white down to warm orange-grey
-            //float red = 1F + (progress * -0.2f);   // 1.0 to 1.8
-            //float green = 0.6F + (progress * -0.5f); // 0.9 to 1.8
-            //float blue = 0.1F + (progress * -0.1f);  // Lower blue when hot, rising slightly as it cools
-            float red = currentHeat;   //
-            float green = 0.7F * (currentHeat/1.25f);
-            float blue = 0.1F * currentHeat;
-            this.setColor(red, green, blue);
-
-
-            //this.setAlpha(0.6F);
-        //} else {
-        //    // Cooled down phase: regular light grey smoke fading out
-        //    float coolProgress = (progress - (this.initialHeat * 0.5F)) / (1.0F - (this.initialHeat * 0.5F));
-        //    coolProgress = Math.clamp(coolProgress, 0.0F, 1.0F);
-        //
-        //    float grey = 0.8F - (coolProgress * 0.1F); // Dims slightly as it dissipates
-        //    this.setColor(grey, grey, grey);
-        //    this.setAlpha(0.4F * (1.0F - coolProgress));
-        }
+        float red = currentHeat;   //
+        float green = 0.7F * (currentHeat / 1.25f);
+        float blue = 0.1F * currentHeat;
+        this.setColor(red, green, blue);
     }
 
     public void setAlphaExternal (float a){

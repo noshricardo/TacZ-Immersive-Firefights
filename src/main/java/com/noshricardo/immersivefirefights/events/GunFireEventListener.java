@@ -102,12 +102,7 @@ public class GunFireEventListener {
                 var clientIndex = clientIndexOpt.get();
                 BedrockPart muzzle = clientIndex.getDefaultDisplay().getGunModel().getMuzzleFlashPosPath().getFirst();
                 //clientIndex.getGunData().getHeatData().
-                Vec3 muzzlePos = new Vec3(
-                        muzzle.y + Math.sin(-yaw) + muzzle.x * Math.cos(-yaw),
-                        muzzle.z,
-                        muzzle.y * Math.cos(-yaw) + muzzle.x * Math.sin(-yaw)
-                ).scale(0.03);
-                muzzlePos = right.scale(muzzle.x).add(up.scale(muzzle.z-5)).add(forward.scale(muzzle.y)).scale(0.04);
+                Vec3 muzzlePos = right.scale(muzzle.x).add(up.scale(muzzle.z-5)).add(forward.scale(muzzle.y)).scale(0.04);
                 pos = pos.add(muzzlePos);
 
                 //pos = pos.add( muzzlePos.scale(1).multiply(lookAngle));

@@ -50,10 +50,8 @@ public class MuzzleFlashLight implements DynamicLightBehavior {
     public boolean hasChanged() {
         if (this.luminance != this.lastLuminance) {
             this.lastLuminance = this.luminance;
-            return true;
-        } else {
-            return true;
         }
+        return true;
     }
 
     public void tick() {

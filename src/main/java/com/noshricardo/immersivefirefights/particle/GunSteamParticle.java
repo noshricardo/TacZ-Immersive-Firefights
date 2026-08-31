@@ -5,6 +5,7 @@ import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.client.renderer.LightTexture;
+import org.jspecify.annotations.NonNull;
 
 public class GunSteamParticle extends TextureSheetParticle {
     private final SpriteSet sprites;
@@ -38,33 +39,11 @@ public class GunSteamParticle extends TextureSheetParticle {
     public void tick() {
         super.tick();
         if (!this.removed) {
-
-
             this.setSpriteFromAge(this.sprites);
             this.setParticleSpeed(this.xd, this.yd + rise, this.zd);
-
-            // Example: Transition from light grey to glowing bright yellow over its lifetime
-            float progress = (float) this.age / (float) this.lifetime;
-            updateColorAndAlpha(progress);
         }
     }
 
-    public void setHeat(float heat){
-        this.initialHeat = Math.clamp(heat, 0.0f, 1.0f);
-    }
-
-    private void updateColorAndAlpha(float progress) {
-        // Effective heat starts at initialHeat and cools down to 0.0 (grey smoke) over lifetime
-        float currentHeat = this.initialHeat * (1.0F - progress);
-    }
-
-    public void setAlphaExternal (float a){
-        this.setAlpha(a);
-    }
-
-    public void setRise(float rise){
-        this.rise = rise;
-    }
 
     @Override
     public int getLightColor(float partialTick) {
@@ -74,7 +53,7 @@ public class GunSteamParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
+    public @NonNull ParticleRenderType getRenderType() {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 }
