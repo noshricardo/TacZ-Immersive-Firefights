@@ -1,16 +1,40 @@
 package com.noshricardo.immersivefirefights.particle;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureManager;
 
 public class GunSteamParticle extends TextureSheetParticle {
     private final SpriteSet sprites;
     private float initialHeat;
     private float rise;
 
+    public static final ParticleRenderType STEAM_RENDER_TYPE = new ParticleRenderType() {
+        @Override
+        public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
+            RenderSystem.depthMask(false);
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.setShader(GameRenderer::getParticleShader);
+            RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
+            return tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        }
+
+        @Override
+        public String toString() {
+            return "GUN_STEAM_TRANSLUCENT";
+        }
+    };
 
     public GunSteamParticle(ClientLevel level, double x, double y, double z,
                             SpriteSet spriteSet, double xSpeed, double ySpeed, double zSpeed, float initialHeat) {
@@ -19,20 +43,13 @@ public class GunSteamParticle extends TextureSheetParticle {
         this.pickSprite(this.sprites);
         this.initialHeat = Math.clamp(initialHeat, 0.0F, 1.0F);
         this.setAlpha(0.8F);
-        this.quadSize = 0.1F * this.random.nextFloat();
+        this.quadSize = 0.05F * this.random.nextFloat();
         this.setColor(0.5f, 0.5f, 0.5f);
-        this.rise = 0.002f;
-
-        //float red = 0.0F + (initialHeat * 0.8F);
-        //float green = 0.0F + (initialHeat * 0.7F);
-        //float blue = 0.0F + (initialHeat * 0.5F);
-        //this.setColor(red, green, blue);
-
-
+        this.rise = 0.0002f;
+        this.setParticleSpeed(0.0D, 0.0D, 0.0D);
 
         // Physics adjustments for smoke
         this.friction = 0.0F;
-        //this.yd += 0.004D; // Slight upward drift
         this.lifetime = 60 + this.random.nextInt(20);
     }
 
@@ -44,8 +61,6 @@ public class GunSteamParticle extends TextureSheetParticle {
     public void tick() {
         super.tick();
         if (!this.removed) {
-
-
             this.setSpriteFromAge(this.sprites);
             this.setParticleSpeed(this.xd, this.yd + rise, this.zd);
 
@@ -62,25 +77,6 @@ public class GunSteamParticle extends TextureSheetParticle {
     private void updateColorAndAlpha(float progress) {
         // Effective heat starts at initialHeat and cools down to 0.0 (grey smoke) over lifetime
         float currentHeat = this.initialHeat * (1.0F - progress);
-
-        if (true) {
-            // Glowing phase: transitions from bright yellow/white down to warm orange-grey
-            //float red = 1F + (progress * -0.2f);   // 1.0 to 1.8
-            //float green = 0.6F + (progress * -0.5f); // 0.9 to 1.8
-            //float blue = 0.1F + (progress * -0.1f);  // Lower blue when hot, rising slightly as it cools
-            //this.setAlpha(1 - currentHeat);
-
-
-            //this.setAlpha(0.6F);
-            //} else {
-            //    // Cooled down phase: regular light grey smoke fading out
-            //    float coolProgress = (progress - (this.initialHeat * 0.5F)) / (1.0F - (this.initialHeat * 0.5F));
-            //    coolProgress = Math.clamp(coolProgress, 0.0F, 1.0F);
-            //
-            //    float grey = 0.8F - (coolProgress * 0.1F); // Dims slightly as it dissipates
-            //    this.setColor(grey, grey, grey);
-            //    this.setAlpha(0.4F * (1.0F - coolProgress));
-        }
     }
 
     public void setAlphaExternal (float a){
@@ -100,8 +96,6 @@ public class GunSteamParticle extends TextureSheetParticle {
 
     @Override
     public ParticleRenderType getRenderType() {
-        // PARTICLE_SHEET_TRANSLUCENT works well,
-        // or ensure your texture itself uses additive properties if using a custom shader.
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        return STEAM_RENDER_TYPE;
     }
 }
