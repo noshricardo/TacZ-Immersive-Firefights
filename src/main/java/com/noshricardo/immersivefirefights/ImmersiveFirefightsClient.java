@@ -1,6 +1,8 @@
 package com.noshricardo.immersivefirefights;
 
 import com.noshricardo.immersivefirefights.particle.GunSmokeParticle;
+import com.noshricardo.immersivefirefights.particle.GunSparkParticle;
+import com.noshricardo.immersivefirefights.particle.GunSteamParticle;
 import com.noshricardo.immersivefirefights.particle.ModParticleTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -40,7 +42,15 @@ public class ImmersiveFirefightsClient {
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticleTypes.GUN_SMOKE.get(), spriteSet -> (type, level, x, y, z, xSpeed, ySpeed, zSpeed) -> {
             // Default initial heat to 1.0F if spawned via standard commands/packets
-            return new GunSmokeParticle(level, x, y, z, spriteSet, xSpeed, ySpeed, zSpeed, 10.0F);
+            return new GunSmokeParticle(level, x, y, z, spriteSet, xSpeed, ySpeed, zSpeed, 1.0F);
+        });
+        event.registerSpriteSet(ModParticleTypes.GUN_SPARK.get(), spriteSet -> (type, level, x, y, z, xSpeed, ySpeed, zSpeed) -> {
+            // Default initial heat to 1.0F if spawned via standard commands/packets
+            return new GunSparkParticle(level, x, y, z, spriteSet, xSpeed, ySpeed, zSpeed, 1.0F);
+        });
+        event.registerSpriteSet(ModParticleTypes.GUN_STEAM.get(), spriteSet -> (type, level, x, y, z, xSpeed, ySpeed, zSpeed) -> {
+            // Default initial heat to 1.0F if spawned via standard commands/packets
+            return new GunSteamParticle(level, x, y, z, spriteSet, xSpeed, ySpeed, zSpeed, 1.0F);
         });
     }
 

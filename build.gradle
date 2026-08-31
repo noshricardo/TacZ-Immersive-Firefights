@@ -29,6 +29,10 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = "Gegy"
+        url = uri("https://maven.gegy.dev")
+    }
     exclusiveContent {
         forRepository {
             maven {
@@ -127,6 +131,8 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+var mappingsAttribute = Attribute.of("net.minecraft.mappings", String.class)
+
 dependencies {
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -139,7 +145,15 @@ dependencies {
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"
     // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
+    //TaCZ 1.21.1 Neoforge Unnoficial
     implementation "maven.modrinth:OypNE65K:wPvGWIj9"
+
+    //Lamb Dynamic Lights
+    compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.8.10+1.21.1") {
+        attributes {
+            attribute(mappingsAttribute, "mojmap")
+        }
+    }
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
 

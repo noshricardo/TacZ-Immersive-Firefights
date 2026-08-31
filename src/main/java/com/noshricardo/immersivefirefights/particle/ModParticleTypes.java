@@ -16,5 +16,12 @@ public class ModParticleTypes {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> GUN_SMOKE =
             PARTICLE_TYPES.register("gun_smoke", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> GUN_SPARK =
+            PARTICLE_TYPES.register("gun_spark", () -> new SimpleParticleType(false));
+
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> GUN_STEAM =
+            PARTICLE_TYPES.register("gun_steam", () -> new SimpleParticleType(false));
+
+
 
 }

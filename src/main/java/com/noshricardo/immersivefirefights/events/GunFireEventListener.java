@@ -4,6 +4,8 @@ package com.noshricardo.immersivefirefights.events;
 import com.mojang.authlib.yggdrasil.response.MinecraftTexturesPayload;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.noshricardo.immersivefirefights.ImmersiveFirefights;
+import com.noshricardo.immersivefirefights.particle.GunSmokeParticle;
+import com.noshricardo.immersivefirefights.particle.GunSparkParticle;
 import com.noshricardo.immersivefirefights.particle.ModParticleTypes;
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.event.common.GunFireEvent;
@@ -33,8 +35,6 @@ import org.joml.Vector3f;
 @EventBusSubscriber(modid = ImmersiveFirefights.MODID)
 public class GunFireEventListener {
 
-
-
     @SubscribeEvent
     public static void GunFireEvent(GunFireEvent event){
         if (event.getShooter().level() instanceof ServerLevel level){
@@ -47,7 +47,7 @@ public class GunFireEventListener {
                                 tag.putInt("heat", 1);
                             } else {
                                 if (heat < 100) {
-                                    tag.putInt("heat", heat + 1);
+                                    tag.putInt("heat", heat + 3);
                                 }
                             }
                         });
@@ -59,17 +59,11 @@ public class GunFireEventListener {
 
             ItemStack stack = event.getGunItemStack();
 
+
             int heat = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
                     .getUnsafe()
                     .getInt("heat");
 
-//            CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-//            if(!tag.contains("heat")){
-//                tag.putInt("heat", 1);
-//            }
-//            int heat = tag.getInt("heat");
-//            tag.putInt("heat", heat + 1);
-//            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
             IGun gun = IGun.getIGunOrNull(stack);
             assert gun != null;
             ResourceLocation gunID = gun.getGunId(stack);
@@ -79,7 +73,8 @@ public class GunFireEventListener {
             Vec3 pos = shooter.getEyePosition(0);//.add(lookAngle.scale(8));
             //float heat = gun.getHeatAmount(stack);
 
-            Vec3 vel = lookAngle.scale(0.05).add(0 ,0.05, 0);
+            Vec3 vel = lookAngle.scale(0.5);//.add(0 ,0.5, 0);
+            //vel = vel.add(event.getShooter().getDeltaMovement().scale(10));
 
             // 1. Get the entity's eye position and look direction (handles yaw and pitch automatically)
             Vec3 eyePos = shooter.getEyePosition(0);
@@ -108,7 +103,7 @@ public class GunFireEventListener {
                         muzzle.z,
                         muzzle.y * Math.cos(-yaw) + muzzle.x * Math.sin(-yaw)
                 ).scale(0.03);
-                muzzlePos = right.scale(muzzle.x).add(up.scale(muzzle.z-5)).add(forward.scale(muzzle.y)).scale(0.03);
+                muzzlePos = right.scale(muzzle.x).add(up.scale(muzzle.z-5)).add(forward.scale(muzzle.y)).scale(0.04);
                 pos = pos.add(muzzlePos);
 
                 //pos = pos.add( muzzlePos.scale(1).multiply(lookAngle));
@@ -116,20 +111,46 @@ public class GunFireEventListener {
             //forward = shooter.getLookAngle();
             //pos = shooter.getEyePosition(1.0F).add(forward.scale(1.5));
 
-            //Particle particle = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
-            Particle particle = Minecraft.getInstance().particleEngine.createParticle(ModParticleTypes.GUN_SMOKE.get(), pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
 
 
-            assert particle != null;
-            float baseColor = 0.5F;
-            Vector3f hotColor = new Vector3f(20.0f, 20.0f, 1.0f);
-            particle.setColor(0.8F, 0.7F,0.5F);
+
+
+            if(event.getShooter().getRandom().nextInt(3) >= 2){
+                if(event.getShooter().getRandom().nextInt(100) > heat){
+                    Particle particle = Minecraft.getInstance().particleEngine.createParticle(ModParticleTypes.GUN_SMOKE.get(), pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
+                }
+            }
+            if(event.getShooter().getRandom().nextInt(3) >= 1){
+                if(event.getShooter().getRandom().nextInt(100) > heat) {
+                    Particle fumes = Minecraft.getInstance().particleEngine.createParticle(ModParticleTypes.GUN_SMOKE.get(), pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
+                    fumes.setColor(0.3f, 0.3f, 0.3f);
+                    fumes.scale(0.5f);
+                    fumes.setPower(0.25f);
+                    if (fumes instanceof GunSmokeParticle p) {
+                        p.setAlphaExternal(0.8f);
+                        p.setRise(0.015f);
+                    }
+                }
+            }
+            if(event.getShooter().getRandom().nextInt(3) >= 2) {
+                Particle spark = Minecraft.getInstance().particleEngine.createParticle(ModParticleTypes.GUN_SPARK.get(), pos.x, pos.y, pos.z, vel.x, vel.y, vel.z);
+
+                spark.setLifetime(10);
+                spark.setPower(2);
+                spark.scale(0.5f);
+                if (spark instanceof GunSparkParticle p){
+                    p.setHeat(event.getShooter().getRandom().nextFloat() + 0.5f);
+                }
+            }
+            //spark.setColor(1, 1, 1);
+
+            //particle.setColor(0.8F, 0.7F,0.5F);
             //particle.setColor(baseColor + heat * 0.001f, baseColor + heat * 0.0001f, baseColor);
             //particle.setColor(hotColor.x, hotColor.y, hotColor.z);
             //particle.setPower(1);
 
             //particle.scale(3.0f);
-            particle.setLifetime(50);
+            //particle.setLifetime(50);
         }
 
     }
