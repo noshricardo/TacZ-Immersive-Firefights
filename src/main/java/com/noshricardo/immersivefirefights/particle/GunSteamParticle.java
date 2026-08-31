@@ -19,7 +19,7 @@ public class GunSteamParticle extends TextureSheetParticle {
         this.pickSprite(this.sprites);
         this.initialHeat = Math.clamp(initialHeat, 0.0F, 1.0F);
         this.setAlpha(0.8F);
-        this.quadSize = 0.3F * this.random.nextFloat();
+        this.quadSize = 0.1F * this.random.nextFloat();
         this.setColor(0.5f, 0.5f, 0.5f);
         this.rise = 0.002f;
 

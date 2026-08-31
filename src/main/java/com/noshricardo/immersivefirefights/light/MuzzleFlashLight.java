@@ -3,6 +3,7 @@ package com.noshricardo.immersivefirefights.light;
 import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehavior;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Range;
 
@@ -11,19 +12,19 @@ public class MuzzleFlashLight implements DynamicLightBehavior {
     private final double y;
     private final double z;
     private final BoundingBox box;
-    private int remainingTicks = 600;
+    private int remainingTicks = 1;
     private int lastLuminance = 15;
     private int luminance = 15;
 
-    public MuzzleFlashLight(BlockPos pos) {
-        this.x = pos.getX() + 0.5;
-        this.y = pos.getY() + 0.5;
-        this.z = pos.getZ() + 0.5;
+    public MuzzleFlashLight(Vec3 pos) {
+        this.x = pos.x;
+        this.y = pos.y;
+        this.z = pos.z;
 
         this.box = new BoundingBox(
-                pos.getX(), pos.getX() + 1,
-                pos.getY(), pos.getY() + 1,
-                pos.getZ(), pos.getZ() + 1
+                (int)pos.x - 4, (int)pos.x + 4,
+                (int)pos.y - 4, (int)pos.y + 4,
+                (int)pos.z - 4, (int)pos.z + 4
         );
     }
 
@@ -35,7 +36,7 @@ public class MuzzleFlashLight implements DynamicLightBehavior {
 
         double distanceSquared = dx * dx + dy * dy + dz * dz;
         return Math.max(
-                this.luminance - Math.sqrt(distanceSquared) * falloffRatio,
+                this.luminance - Math.sqrt(distanceSquared) * falloffRatio/1.5,
                 0.0
         );
     }
@@ -51,13 +52,13 @@ public class MuzzleFlashLight implements DynamicLightBehavior {
             this.lastLuminance = this.luminance;
             return true;
         } else {
-            return false;
+            return true;
         }
     }
 
     public void tick() {
         // Function called every tick somewhere.
-        this.luminance = (int) (remainingTicks / 600.f * 15.f);
+        //this.luminance = (int) (remainingTicks / 12.f * 15.f);
         this.remainingTicks--;
     }
 

@@ -4,6 +4,9 @@ package com.noshricardo.immersivefirefights.events;
 import com.mojang.authlib.yggdrasil.response.MinecraftTexturesPayload;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.noshricardo.immersivefirefights.ImmersiveFirefights;
+import com.noshricardo.immersivefirefights.ImmersiveFirefightsClient;
+import com.noshricardo.immersivefirefights.light.DynamicLightInitializer;
+import com.noshricardo.immersivefirefights.light.MuzzleFlashLight;
 import com.noshricardo.immersivefirefights.particle.GunSmokeParticle;
 import com.noshricardo.immersivefirefights.particle.GunSparkParticle;
 import com.noshricardo.immersivefirefights.particle.ModParticleTypes;
@@ -17,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -108,8 +112,9 @@ public class GunFireEventListener {
 
                 //pos = pos.add( muzzlePos.scale(1).multiply(lookAngle));
             }
-            //forward = shooter.getLookAngle();
-            //pos = shooter.getEyePosition(1.0F).add(forward.scale(1.5));
+            MuzzleFlashLight flashLight = new MuzzleFlashLight(pos);
+            DynamicLightInitializer.dynamicLightBehaviorManager.add(flashLight);
+            ImmersiveFirefightsClient.flashes.add(flashLight);
 
 
 
