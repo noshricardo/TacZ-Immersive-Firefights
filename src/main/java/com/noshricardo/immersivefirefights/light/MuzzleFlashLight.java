@@ -12,7 +12,7 @@ public class MuzzleFlashLight implements DynamicLightBehavior {
     private final double y;
     private final double z;
     private final BoundingBox box;
-    private int remainingTicks = 1;
+    private int remainingTicks = 2;
     private int lastLuminance = 15;
     private int luminance = 15;
 
@@ -48,9 +48,6 @@ public class MuzzleFlashLight implements DynamicLightBehavior {
 
     @Override
     public boolean hasChanged() {
-        if (this.luminance != this.lastLuminance) {
-            this.lastLuminance = this.luminance;
-        }
         return true;
     }
 
