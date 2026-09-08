@@ -20,15 +20,17 @@ public class GunSteamParticle extends TextureSheetParticle {
         this.pickSprite(this.sprites);
         this.initialHeat = Math.clamp(initialHeat, 0.0F, 1.0F);
         this.setAlpha(0.8F);
-        this.quadSize = 0.05F * this.random.nextFloat();
+        this.quadSize = 0.125F * this.random.nextFloat();
         this.setColor(0.5f, 0.5f, 0.5f);
-        this.rise = 0.0002f;
-        this.setParticleSpeed(0.0D, 0.0D, 0.0D);
+        this.rise = 0.01f;
+        this.setPower(0.5f);
+        //this.setParticleSpeed(this.xd + (random.nextFloat() - 0.5) * 0.000125, this.yd + rise, this.zd + (random.nextFloat() - 0.5) * 0.000125);
+
 
         // Physics adjustments for smoke
-        this.friction = 0.0F;
+        this.friction = 0F;
         //this.yd += 0.004D; // Slight upward drift
-        this.lifetime = 60 + this.random.nextInt(20);
+        this.lifetime = 10 + this.random.nextInt(2);
     }
 
     public void setInitialHeat(float heat){
@@ -40,16 +42,8 @@ public class GunSteamParticle extends TextureSheetParticle {
         super.tick();
         if (!this.removed) {
             this.setSpriteFromAge(this.sprites);
-            this.setParticleSpeed(this.xd, this.yd + rise, this.zd);
+            //this.setParticleSpeed(this.xd, this.yd + rise, this.zd);
         }
-    }
-
-
-    @Override
-    public int getLightColor(float partialTick) {
-        // Force maximum block and sky light (15, 15) so the smoke glows
-        // regardless of whether the player is standing in the dark or a bright field.
-        return LightTexture.FULL_BRIGHT;
     }
 
     @Override

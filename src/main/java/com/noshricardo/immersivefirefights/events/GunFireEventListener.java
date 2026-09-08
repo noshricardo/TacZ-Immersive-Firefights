@@ -3,6 +3,7 @@ package com.noshricardo.immersivefirefights.events;
 
 import com.mojang.authlib.yggdrasil.response.MinecraftTexturesPayload;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.noshricardo.immersivefirefights.Config;
 import com.noshricardo.immersivefirefights.ImmersiveFirefights;
 import com.noshricardo.immersivefirefights.ImmersiveFirefightsClient;
 import com.noshricardo.immersivefirefights.light.DynamicLightInitializer;
@@ -107,9 +108,12 @@ public class GunFireEventListener {
 
                 //pos = pos.add( muzzlePos.scale(1).multiply(lookAngle));
             }
-            MuzzleFlashLight flashLight = new MuzzleFlashLight(pos);
-            DynamicLightInitializer.dynamicLightBehaviorManager.add(flashLight);
-            ImmersiveFirefightsClient.flashes.add(flashLight);
+
+            if (Config.DO_LIGHTS.get()) {
+                MuzzleFlashLight flashLight = new MuzzleFlashLight(pos);
+                DynamicLightInitializer.dynamicLightBehaviorManager.add(flashLight);
+                ImmersiveFirefightsClient.flashes.add(flashLight);
+            }
 
 
 

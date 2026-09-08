@@ -46,7 +46,7 @@ public class ImmersiveFirefights {
 
     private void commonSetup(FMLCommonSetupEvent event) {
 
-        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
+
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

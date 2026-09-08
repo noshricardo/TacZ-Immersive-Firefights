@@ -43,7 +43,7 @@ public class OnItemTick {
             }
         }
         ItemStack stack = event.getEntity().getMainHandItem();
-        if(event.getEntity().tickCount % 10 == 0){
+        if(event.getEntity().getRandom().nextInt(10) == 1){
             if(!stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).equals(CustomData.EMPTY)){
                 if(stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
                         .getUnsafe()
@@ -59,7 +59,7 @@ public class OnItemTick {
                                             if (heat - ((heat/100f) * 8) <= 0){
                                                 tag.putInt("heat", 0);
                                             } else {
-                                                tag.putInt("heat", (int)(heat - ((heat/100f) * 8)));
+                                                //tag.putInt("heat", (int)(heat - ((heat/100f) * 8)));
                                             }
                                             if(heat >= 30) {
                                                 Player entity = event.getEntity();
@@ -95,12 +95,12 @@ public class OnItemTick {
                                                     var clientIndex = clientIndexOpt.get();
                                                     BedrockPart muzzle = clientIndex.getDefaultDisplay().getGunModel().getMuzzleFlashPosPath().getFirst();
                                                     //clientIndex.getGunData().getHeatData().
-                                                    Vec3 muzzlePos = right.scale(muzzle.x).add(up.scale(muzzle.z - 5)).add(forward.scale(muzzle.y - 12)).scale(0.04);
+                                                    Vec3 muzzlePos = right.scale(muzzle.x).add(up.scale(muzzle.z - 2)).add(forward.scale(muzzle.y - 6)).scale(0.04);
                                                     pos = pos.add(muzzlePos);
 
                                                 }
 
-                                                Minecraft.getInstance().particleEngine.createParticle(ModParticleTypes.GUN_STEAM.get(), pos.x, pos.y, pos.z, 0, -0.4, 0);
+                                                Minecraft.getInstance().particleEngine.createParticle(ModParticleTypes.GUN_STEAM.get(), pos.x, pos.y, pos.z, 0, 0, 0);
                                             }
                                         }
                                     }
